@@ -6,20 +6,23 @@ import { useState } from "react";
 
 const { TextArea } = Input;
 
-export default function ChatInput() {
+interface Props {
+  onSend: (message: string) => void;
+}
+
+export default function ChatInput({ onSend }: Props) {
   const [message, setMessage] = useState("");
 
   const handleSend = () => {
     if (!message.trim()) return;
 
-    console.log(message);
+    onSend(message);
     setMessage("");
   };
 
   return (
     <div className="w-full">
       <div className="flex items-center gap-2 bg-white border rounded-xl px-3 py-2 shadow-sm">
-        
         {/* Attachment Icon */}
         <PaperClipOutlined className="text-gray-400 text-lg" />
 
